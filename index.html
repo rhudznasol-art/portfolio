@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhudz Jhedrick M. Nasol – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="in">
+  <a href="#top"><strong id="navName">Rhudz Nasol</strong></a>
+  <span class="sp"></span>
+  <span class="links" style="display:flex;gap:1.1rem"><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></span>
+  <button id="motionToggle" class="ghost" aria-pressed="true">Motion: On</button>
+  <button id="editToggle" class="ghost" aria-pressed="false">Edit page</button>
+</div></header>
+
+<main id="top">
+<div class="hero scene"><div class="wrap">
+  <div class="panel tilt">
+    <div class="z">
+      <h1>Hi, I’m <span class="nm" data-k="name">Rhudz Jhedrick M. Nasol</span></h1>
+      <p class="tag" id="tagline" data-k="tagline">First-year IT student who loves figuring out how websites and programs work, and building my own.</p>
+      <a class="btn" href="#work">View my projects</a>
+    </div>
+    <div class="photo" id="photo" role="button" tabindex="0" aria-label="Profile photo">
+      <span id="photoHint">Click to add<br>your photo</span>
+    </div>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" hidden>
+</div></div>
+
+<section id="about" class="about scene"><div class="wrap">
+  <h2>About <em>me</em></h2>
+  <p class="lead edit-only">Edit mode is on. Click any text with a dashed outline to change it.</p>
+  <div class="panel tilt">
+    <div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="z" id="bio" data-k="bio">I’m Rhudz Jhedrick M. Nasol, a first-year BS Information Technology student. I’m just starting my journey in tech, and I enjoy learning by doing: writing code, fixing errors, and seeing my ideas show up on the screen. This portfolio collects the projects and school work I’ve made so far. My goal is to keep improving my programming and web design skills and grow into a developer who builds useful things for people.</p>
+    <div class="facts z">
+      <div><b>Program</b><span data-k="school">BS Information Technology</span></div>
+      <div><b>Year level</b><span data-k="focus">1st year</span></div>
+      <div><b>Skills</b><span data-k="skills">HTML, CSS, JavaScript basics, problem solving, teamwork, quick learner</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="work" class="scene"><div class="wrap">
+  <h2>My <em>projects</em></h2>
+  <p class="lead">My school projects and things I’ve made so far.</p>
+  <div class="bar">
+    <div id="filters" style="display:flex;gap:.5rem;flex-wrap:wrap"></div>
+    <span style="flex:1"></span>
+    <button class="edit-only" id="addBtn">Add a project</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="contact" class="contact scene"><div class="wrap">
+  <h2>Contact <em>me</em></h2>
+  <div class="panel tilt">
+    <div class="z">
+      <p class="lead" style="margin:0">Want to work together or just say hi? Message me on Facebook or send me an email.</p>
+      <div class="links">
+        <a class="btn" id="mail" href="#"><span data-k="email">rhudz.nasol@csucc.edu.ph</span></a>
+        <a class="btn" href="https://www.facebook.com/search/top?q=Rhudz%20Manuay" target="_blank" rel="noopener">Facebook: Rhudz Manuay</a>
+      </div>
+      <div class="edit-only" style="margin-top:1.5rem">
+        <p style="font-size:.85rem;color:var(--muted);margin:0 0 .6rem">Your changes save in this browser only. Use Save backup to keep a copy.</p>
+        <button class="ghost" id="backup">Save backup</button>
+        <button class="ghost" id="restoreBtn">Restore backup</button>
+        <input type="file" id="restore" accept=".json" hidden>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span id="foot"></span></div></footer>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle">Add a project</h3>
+  <label for="fTitle">Title</label><input type="text" id="fTitle" maxlength="80">
+  <label for="fDesc">What is it about?</label><textarea id="fDesc" maxlength="500"></textarea>
+  <label for="fTags">Tags (separate with commas)</label><input type="text" id="fTags" placeholder="HTML, School project">
+  <label for="fLink">Link (optional)</label><input type="url" id="fLink" placeholder="https://">
+  <label for="fImgs">Pictures</label><input type="file" id="fImgs" accept="image/*" multiple>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="row"><button class="ghost" id="cancel">Cancel</button><button id="save">Save project</button></div>
+</dialog>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
